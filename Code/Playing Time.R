@@ -1,8 +1,3 @@
-# MTH6134 Question 3: playing time in the Midland Premier League
-# Reproduces every number in the one-page report.
-# Keep this file in the same folder as league_players.csv, then click Source.
-# Uses base R only (no packages).
-
 players <- read.csv("league_players.csv")
 players$position <- relevel(factor(players$position), ref = "DEF")
 mins <- players$minutes_played
