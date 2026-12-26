@@ -1,4 +1,4 @@
-df = league_players
+df = read.csv("league_players.csv")
 df$position = relevel(factor(df$position), ref = "GK")
 
 ageMean = mean(df$age)
