@@ -1,6 +1,8 @@
 df = read.csv("league_players.csv")
 df$position = relevel(factor(df$position), ref = "GK")
 
+set.seed(1)
+
 ageMean = mean(df$age)
 df$agec = (df$age - ageMean) / 5
 df$tl = df$training_load - 3
