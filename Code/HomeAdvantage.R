@@ -3,6 +3,8 @@ library("MASS")
 library("ggplot2")
 library("ordinal")
 
+set.seed(1)
+
 matches$result = factor(
   ifelse(matches$goals_scored > matches$goals_conceded, "Win",
          ifelse(matches$goals_scored < matches$goals_conceded, "Loss", "Draw")),
