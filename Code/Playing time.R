@@ -1,6 +1,8 @@
 players = read.csv("league_players.csv")
 library(car)
 
+set.seed(1)
+
 players$position = relevel(factor(players$position), ref = "DEF")
 str(players)
 summary(players)
