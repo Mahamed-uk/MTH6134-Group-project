@@ -1,4 +1,7 @@
 matches = read.csv("ashford_matches.csv")
+library("MASS")
+library("ggplot2")
+library("ordinal")
 
 matches$result = factor(
   ifelse(matches$goals_scored > matches$goals_conceded, "Win",
@@ -33,8 +36,10 @@ f_r = polr(result ~ rank10            , data = matches, Hess = TRUE)
 f_a = polr(result ~ home_away + rank10, data = matches, Hess = TRUE)
 f_i = polr(result ~ home_away * rank10, data = matches, Hess = TRUE)
 
-aicTable = data.frame(model = c("null", "venue", "rank", "venue + rank", "venue x rank"),
-                      df = sapply(list(f_0, f_h, f_r, f_a, f_i), function(f) length(coef(f)) + length(f$zeta)),
+aicTable = data.frame(model = c("null", "venue", "rank",
+                                "venue + rank", "venue x rank"),
+                      df = sapply(list(f_0, f_h, f_r, f_a, f_i),
+                                  function(f) length(coef(f)) + length(f$zeta)),
                       AIC = AIC(f_0, f_h, f_r, f_a, f_i)$AIC,
                       BIC = BIC(f_0, f_h, f_r, f_a, f_i)$BIC)
 aicTable
@@ -50,7 +55,8 @@ anova(f_a, f_i)
 
 summary(f_a)
 coefTable = coef(summary(f_a))
-coefTable = cbind(coefTable, p = 2 * pnorm(abs(coefTable[, "t value"]), lower.tail = FALSE))
+coefTable = cbind(coefTable, p = 2 * pnorm(abs(coefTable[, "t value"]),
+                                           lower.tail = FALSE))
 round(coefTable, 3)
 
 confi = confint(f_a)
@@ -72,7 +78,8 @@ P = predict(f_a, type = "probs")
 rbind(expected = colSums(P), observed = as.numeric(table(matches$result)))
 for (v in c("Away", "Home")) {
   i = matches$home_away == v
-  print(rbind(expected = colSums(P[i, ]), observed = as.numeric(table(matches$result[i]))))
+  print(rbind(expected = colSums(P[i, ]),
+              observed = as.numeric(table(matches$result[i]))))
 }
 
 # seperate binary logits at each cut point
@@ -104,12 +111,14 @@ simpred = function(B = 5000) {
 
 S = simpred()
 ciPred = apply(S, c(2, 3), quantile, probs = c(0.025, 0.975))
-dimnames(ciPred) = list(c("lo", "hi"), paste(new$home_away, new$opponent_rank), c("Loss", "Draw", "Win"))
+dimnames(ciPred) = list(c("lo", "hi"), paste(new$home_away, new$opponent_rank),
+                        c("Loss", "Draw", "Win"))
 round(ciPred, 3)
 
 
 # predicted result probabilities by opponent rank
-grid = expand.grid(home_away = factor(c("Away", "Home"), levels = c("Away", "Home")),
+grid = expand.grid(home_away = factor(c("Away", "Home"),
+                                      levels = c("Away", "Home")),
                    opponent_rank = 1:24)
 grid$rank10 = grid$opponent_rank / 10
 pg = predict(f_a, newdata = grid, type = "probs")
