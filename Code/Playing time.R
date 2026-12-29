@@ -1,3 +1,5 @@
+setwd("Data")
+
 players = read.csv("league_players.csv")
 library(car)
 
