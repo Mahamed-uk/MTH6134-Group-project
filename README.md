@@ -13,9 +13,6 @@ Rushna Shafique: @rushnashafique
 
 Haseeb Sultan: @haseebsultan-beep 
 
-## About
-Analysis of the 2023/24 Midland Premier League data for Meridian Analytics.
-
 ## Contents
 - `Data/`: the two datasets
 - `Code/HomeAdvantage.R`: Question 1, match results
