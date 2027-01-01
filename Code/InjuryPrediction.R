@@ -1,4 +1,3 @@
-setwd("Data")
 
 df = read.csv("league_players.csv")
 df$position = relevel(factor(df$position), ref = "GK")
