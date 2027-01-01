@@ -59,6 +59,10 @@ anova(m1, m2, test = "Chisq")
 anova(m3, m2, test = "Chisq")
 anova(m4, m3, test = "Chisq")
 
+anova(m3, update(m3, . ~ . + I(agec^2)), test = "Chisq")
+anova(m2, update(m2, . ~ . + tl:min1k), test = "Chisq")
+anova(m3, update(m3, . ~ . + factor(team)), test = "Chisq")
+
 summary(m2)
 drop1(m2, test = "Chisq")
 
