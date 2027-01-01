@@ -56,12 +56,15 @@ formula(mAIC); formula(mBIC)
 
 mRed = lm(minutes_played ~ position + training_load, data = players)
 anova(mRed, m)
-AIC(m, mRed); BIC(m, mRed)
+AIC(m, mRed); BIC(m, mRed) 
 
 anova(mRed, update(mRed, . ~ . + I(age^2) + age))
 anova(mRed, update(mRed, . ~ . + factor(training_load)))
 anova(mRed, update(mRed, . ~ . + position:training_load))
 anova(mRed, update(mRed, . ~ . + team, data = players))
+
+mTeam <- update(mRed, . ~ . + team)
+AIC(mTeam, mRed); BIC(mTeam, mRed)  
 
 anova(lm(resid(mRed) ~ team, data = players))
 
