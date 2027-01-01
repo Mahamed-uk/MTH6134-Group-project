@@ -1,4 +1,3 @@
-setwd("Data")
 
 matches = read.csv("ashford_matches.csv")
 library("MASS")
